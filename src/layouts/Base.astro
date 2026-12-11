@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
 interface Props { title?: string }
-const { title = site.nombre } = Astro.props;
+const { title = `${site.nombre} · Grupo empresarial` } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -9,49 +9,64 @@ const { title = site.nombre } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={site.descripcion} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={site.dominio} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.descripcion} />
+    <meta property="og:image" content={`${site.dominio}/logo-ahg.png`} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body>
     <header class="top">
       <div class="wrap nav">
-        <a href="/" class="logo">AHG<span>GROUP</span></a>
+        <a href="/" aria-label="AHG GROUP inicio"><img src="/logo-ahg.png" alt="AHG GROUP" class="logo" /></a>
         <nav>
           <a href="#nosotros">Nosotros</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#contacto" class="btn sm">Contáctanos</a>
+          <a href="#empresas">Empresas</a>
+          <a href="#contacto" class="btn sm">Contacto</a>
         </nav>
       </div>
     </header>
     <main><slot /></main>
     <footer>
-      <div class="wrap">
-        <p>© {new Date().getFullYear()} {site.nombre} · NIT {site.nit}</p>
+      <div class="wrap foot">
+        <p>© {new Date().getFullYear()} {site.razonSocial} · NIT {site.nit}</p>
+        <a href={`mailto:${site.correo}`}>{site.correo}</a>
       </div>
     </footer>
   </body>
 </html>
 <style is:global>
   :root {
-    --azul: #0b2545; --acento: #e0a526; --texto: #1d2433; --suave: #f4f6fa;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: var(--texto); line-height: 1.6;
+    --navy: #021b79; --navy-2: #0b1f5c; --azul: #3f6fb6; --cielo: #63a9cf;
+    --pizarra: #2e5562; --suave: #f3f6fb; --texto: #1c2a3a;
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--texto); line-height: 1.65;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; }
   a { color: inherit; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
-  .top { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e6e9ef; z-index: 10; }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .nav nav { display: flex; gap: 1.25rem; align-items: center; }
-  .nav nav a { text-decoration: none; font-weight: 500; }
-  .logo { font-weight: 800; font-size: 1.4rem; text-decoration: none; color: var(--azul); letter-spacing: .02em; }
-  .logo span { color: var(--acento); margin-left: .25rem; }
-  .btn { display: inline-block; background: var(--acento); color: var(--azul); padding: .75rem 1.4rem;
-         border-radius: 8px; font-weight: 700; text-decoration: none; }
-  .btn.sm { padding: .45rem 1rem; }
-  section { padding: 4.5rem 0; }
-  h1, h2, h3 { line-height: 1.2; color: var(--azul); }
-  footer { background: var(--azul); color: #cfd6e3; padding: 1.5rem 0; font-size: .9rem; }
-  @media (max-width: 640px) { .nav nav a:not(.btn) { display: none; } }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+  .top { position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #e5e9f2; z-index: 10; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { height: 46px; width: auto; }
+  .nav nav { display: flex; gap: 1.5rem; align-items: center; }
+  .nav nav a { text-decoration: none; font-weight: 600; color: var(--pizarra); font-size: .95rem; }
+  .btn { display: inline-block; background: var(--navy); color: #fff !important; padding: .85rem 1.6rem;
+         border-radius: 999px; font-weight: 700; text-decoration: none; transition: background .2s; }
+  .btn:hover { background: var(--azul); }
+  .btn.sm { padding: .5rem 1.1rem; }
+  section { padding: 5rem 0; }
+  h1, h2, h3 { line-height: 1.2; color: var(--navy-2); }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; }
+  .kicker { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; font-weight: 700; color: var(--azul); margin: 0 0 .5rem; }
+  footer { background: var(--navy-2); color: #c9d3e6; padding: 1.75rem 0; font-size: .9rem; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  .foot p { margin: 0; }
+  @media (max-width: 640px) { .nav nav a:not(.btn) { display: none; } .logo { height: 38px; } }
 </style>
