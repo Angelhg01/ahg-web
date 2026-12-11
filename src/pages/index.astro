@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const c = site.contacto;
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{site.nombre}</h1>
+      <p class="lead">{site.eslogan}</p>
+      <p>{site.descripcion}</p>
+      <a href="#contacto" class="btn">Hablemos</a>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="wrap narrow">
+      <h2>Nosotros</h2>
+      <p>{site.nosotros}</p>
+    </div>
+  </section>
+
+  <section id="servicios" class="alt">
+    <div class="wrap">
+      <h2>Servicios</h2>
+      <div class="grid">
+        {site.servicios.map((s) => (
+          <article class="card"><h3>{s.titulo}</h3><p>{s.texto}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap narrow">
+      <h2>Contacto</h2>
+      <ul class="contact">
+        {c.telefono && <li><strong>Teléfono:</strong> <a href={`tel:${c.telefono}`}>{c.telefono}</a></li>}
+        {c.correo && <li><strong>Correo:</strong> <a href={`mailto:${c.correo}`}>{c.correo}</a></li>}
+        {c.direccion && <li><strong>Ubicación:</strong> {c.direccion}</li>}
+        {c.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
+      </ul>
+      {c.whatsapp && <a class="btn" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>}
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { background: linear-gradient(135deg, var(--azul), #13315c); color: #fff; padding: 7rem 0 6rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 .5rem; }
+  .hero .lead { font-size: 1.35rem; color: var(--acento); font-weight: 600; margin: 0 0 1rem; }
+  .hero p { max-width: 640px; }
+  .narrow { max-width: 760px; }
+  .alt { background: var(--suave); }
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(11,37,69,.07); }
+  .card h3 { margin-top: 0; }
+  .contact { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .contact li { margin: .4rem 0; }
+</style>
